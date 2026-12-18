@@ -1,11 +1,11 @@
 import 'dotenv/config';
 import Anthropic from '@anthropic-ai/sdk';
-import {check, z} from 'zod';
-import { zodOutputFormat} from '@anthropic-ai/sdk/helpers/zod.mjs';
+import {z} from 'zod';
+import { zodOutputFormat} from '@anthropic-ai/sdk/helpers/zod';
 
 const MODEL = 'claude-haiku-5-5';
 
-const story = process.argv.slice(2).join('').trim();
+const story = process.argv.slice(2).join(' ').trim();
 if(!story){
     console.error('Usage:npm run plan "As a shopper, I can remove items from my cart"');
     process.exit(1);
@@ -22,7 +22,7 @@ const TestPlan = z.object ({ scenarios: z.array(Scenario)});
 const SYSTEM_PROMPT = `you are a Senior QA Engineer writing a test plan for a web application. Given a user story, write test scenarios that a tester could run by hand.
 Rules:
 - Cover the happy path(positive), invalid input and error handling (negative), and boundaries or unusual situations (edge).
-- Write 5 to 8 scenarios. prefer FileSystemWritableFileStream, meaningful tests over many near duplicates
+- Write 5 to 8 scenarios. prefer fewer, meaningful tests over many near duplicates
 - Each Step is one concrete action a tester performs
 - "expected" describes one observable result the tester can check
 - only test behavior the story describes or clearly implies
